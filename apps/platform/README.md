@@ -32,12 +32,12 @@ If you prefer not to use Tailwind CSS:
 
 ## Linting & Formatting
 
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
+This monorepo uses [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [Oxfmt](https://oxc.rs/) from the workspace root:
 
 ```bash
 pnpm lint
 pnpm format
-pnpm check
+pnpm format:check
 ```
 
 ## Routing
