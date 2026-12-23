@@ -1,3 +1,4 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { createLogger } from "logger";
 import { apiClient } from "../../../api/src/utils/api-client";
@@ -31,10 +32,14 @@ function Home() {
         <h2 className="text-2xl font-semibold mb-4">Notes List</h2>
         <div className="space-y-3">
           {notes?.map((note: { id: number; title: string; content: string }) => (
-            <div key={note.id} className="p-4 border rounded-lg shadow-sm bg-white">
-              <h3 className="font-medium text-lg">{note.title}</h3>
-              <p className="text-gray-600 text-sm mt-1">{note.content}</p>
-            </div>
+            <Card key={note.id}>
+              <CardHeader>
+                <CardTitle>{note.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground text-sm">{note.content}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
