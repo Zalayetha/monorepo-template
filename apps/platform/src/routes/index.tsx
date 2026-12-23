@@ -1,8 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { createLogger } from "logger";
-import { apiClient } from "../../../api/src/utils/api-client";
+import { createApiClient } from "../../../api/src/utils/api-client";
 
+const apiClient = createApiClient(import.meta.env.VITE_API_URL);
 const logger = createLogger({ prefix: "Platform" });
 
 export const Route = createFileRoute("/")({

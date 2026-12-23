@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+**/node_modules
+.pnpm-store
+
+# Build outputs
+**/dist
+**/dist-ssr
+**/.output
+**/build
+
+# Caches & temp
+**/.turbo
+**/.vite
+**/.tanstack
+**/.cache
+*.log
+.DS_Store
+
+# Git & CI
+.git
+.gitignore
+.github
+.husky
+
+# Env files (keep examples)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Tests & docs
+e2e
+playwright-report
+test-results
+coverage
+docs
+*.md
+
+# Docker compose files
+docker-compose*.yml
