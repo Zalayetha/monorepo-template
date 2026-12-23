@@ -7,10 +7,12 @@ const app = new Hono().use(cors()).route("/notes", noteRouter);
 
 export type AppType = typeof app;
 
+const port = Number(process.env.PORT) || 8000;
+
 serve(
   {
     fetch: app.fetch,
-    port: 8000,
+    port,
     hostname: "0.0.0.0",
   },
   (info) => {
