@@ -41,4 +41,3 @@ Product specifications should contain the following core sections:
 
 1. **Product Decision**: Defines the scope, user goals, feature decisions, and architecture strategy.
 2. **Notes**: Contains technical implementation notes, open questions, and reference material.
-
