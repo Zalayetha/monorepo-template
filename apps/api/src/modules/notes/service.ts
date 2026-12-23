@@ -1,16 +1,16 @@
-import type { Note, CreateNoteInput } from './schema.js';
+import type { Note, CreateNoteInput } from "./schema.js";
 
 export class NoteService {
   private notes: Note[] = [
     {
       id: 1,
-      title: 'My First Note',
-      content: 'This is a sample note using Hono + Zod + zValidator.',
+      title: "My First Note",
+      content: "This is a sample note using Hono + Zod + zValidator.",
     },
     {
       id: 2,
-      title: 'Monorepo Setup',
-      content: 'pnpm workspace configured successfully.',
+      title: "Monorepo Setup",
+      content: "pnpm workspace configured successfully.",
     },
   ];
 
@@ -29,4 +29,3 @@ export class NoteService {
 }
 
 export const noteService = new NoteService();
-

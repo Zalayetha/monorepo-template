@@ -1,7 +1,7 @@
 {
   "name": "zalsoft-monorepo",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
   "description": "pnpm monorepo workspace",
   "type": "module",
   "scripts": {
@@ -11,13 +11,13 @@
     "logger:build": "pnpm --filter logger run build",
     "lint": "oxlint .",
     "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
     "typecheck": "pnpm --recursive run typecheck",
     "build": "pnpm --recursive run build",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "prepare": "husky"
   },
-  "packageManager": "pnpm@12.10.1",
   "devDependencies": {
     "@playwright/test": "^1.64.0",
     "@types/node": "^26.6.4",
@@ -26,5 +26,6 @@
     "oxlint": "^1.87.0",
     "tsx": "^4.23.15",
     "typescript": "^5.7.3"
-  }
+  },
+  "packageManager": "pnpm@12.10.1"
 }

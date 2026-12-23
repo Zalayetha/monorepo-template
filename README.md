@@ -56,23 +56,24 @@ pnpm install
 
 ## 💻 Development Commands
 
-| Command | Description |
-| :--- | :--- |
-| `pnpm dev` | Starts both `api` (port 8000) and `platform` (port 3000) dev servers in parallel |
-| `pnpm api:dev` | Runs `apps/api` development server |
-| `pnpm platform:dev` | Runs `apps/platform` Vite development server |
-| `pnpm build` | Builds all packages and applications across the workspace |
-| `pnpm typecheck` | Runs TypeScript type checking (`tsc --noEmit`) across all workspace projects |
-| `pnpm lint` | Runs `oxlint` linter across the codebase |
-| `pnpm format` | Runs `oxfmt` formatter across the codebase |
-| `pnpm test:e2e` | Runs Playwright E2E test suite with automated server booting |
-| `pnpm test:e2e:ui` | Opens Playwright Interactive UI mode for debugging E2E tests |
+| Command             | Description                                                                      |
+| :------------------ | :------------------------------------------------------------------------------- |
+| `pnpm dev`          | Starts both `api` (port 8000) and `platform` (port 3000) dev servers in parallel |
+| `pnpm api:dev`      | Runs `apps/api` development server                                               |
+| `pnpm platform:dev` | Runs `apps/platform` Vite development server                                     |
+| `pnpm build`        | Builds all packages and applications across the workspace                        |
+| `pnpm typecheck`    | Runs TypeScript type checking (`tsc --noEmit`) across all workspace projects     |
+| `pnpm lint`         | Runs `oxlint` linter across the codebase                                         |
+| `pnpm format`       | Runs `oxfmt` formatter across the codebase                                       |
+| `pnpm test:e2e`     | Runs Playwright E2E test suite with automated server booting                     |
+| `pnpm test:e2e:ui`  | Opens Playwright Interactive UI mode for debugging E2E tests                     |
 
 ---
 
 ## 🧪 Testing & Pre-commit Hooks
 
 ### E2E Testing with Playwright
+
 Playwright automatically boots both `apps/api` and `apps/platform` before running tests.
 
 ```bash
@@ -80,7 +81,9 @@ pnpm test:e2e
 ```
 
 ### Git Hooks (Husky)
+
 Husky automatically enforces code quality checks on `git commit`:
+
 1. `pnpm lint` (Oxlint)
 2. `pnpm typecheck` (TypeScript)
 3. `pnpm build` (Workspace compilation)
@@ -98,4 +101,3 @@ All architectural and product decisions are tracked inside `docs/`:
 - **Product Docs (`docs/product/xxx-meaningfulname.md`)**: Divided into **Product Decision** and **Notes**.
 
 ---
-
