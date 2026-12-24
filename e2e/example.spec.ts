@@ -24,7 +24,7 @@ test.describe("Platform E2E Tests", () => {
     const uniqueEmail = `test-${Date.now()}@example.com`;
     await page.getByLabel("Name").fill("Test User");
     await page.getByLabel("Email").fill(uniqueEmail);
-    await page.getByLabel("Password").fill("password123");
+    await page.getByLabel("Password", { exact: true }).fill("password123");
     await page.getByRole("button", { name: "Create account" }).click();
 
     // Redirected to Dashboard
