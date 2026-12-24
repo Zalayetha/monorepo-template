@@ -14,7 +14,14 @@ import {
   useSidebar,
 } from "@repo/ui";
 import { Link } from "@tanstack/react-router";
-import { BadgeCheck, ChevronsUpDown, LogOut } from "lucide-react";
+import { BadgeCheck, Check, ChevronsUpDown, LogOut, Monitor, Moon, Sun } from "lucide-react";
+import { useTheme, type Theme } from "./theme-provider";
+
+const themeOptions: { value: Theme; label: string; icon: typeof Sun }[] = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "System", icon: Monitor },
+];
 
 function getInitials(name?: string | null, email?: string | null) {
   const source = name?.trim() || email?.trim() || "U";
@@ -35,6 +42,7 @@ interface NavUserProps {
 
 export function NavUser({ user, onSignOut }: NavUserProps) {
   const { isMobile } = useSidebar();
+  const { theme, setTheme } = useTheme();
   const initials = getInitials(user.name, user.email);
 
   return (
@@ -83,6 +91,19 @@ export function NavUser({ user, onSignOut }: NavUserProps) {
                 <BadgeCheck />
                 Profile
               </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-muted-foreground text-xs font-medium">
+                Theme
+              </DropdownMenuLabel>
+              {themeOptions.map((option) => (
+                <DropdownMenuItem key={option.value} onClick={() => setTheme(option.value)}>
+                  <option.icon />
+                  {option.label}
+                  {theme === option.value && <Check className="ml-auto size-4" />}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onSignOut}>

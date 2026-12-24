@@ -3,15 +3,11 @@ import * as schema from "@repo/db/schema";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { openAPI } from "better-auth/plugins";
-
-const trustedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:3000")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+import { env } from "../env.js";
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:8000",
-  secret: process.env.BETTER_AUTH_SECRET,
+  baseURL: env.BETTER_AUTH_URL,
+  secret: env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {
     provider: "pg",
     schema,
@@ -25,7 +21,7 @@ export const auth = betterAuth({
       disableDefaultReference: true,
     }),
   ],
-  trustedOrigins,
+  trustedOrigins: env.CORS_ORIGINS,
 });
 
 export type AuthSession = typeof auth.$Infer.Session;

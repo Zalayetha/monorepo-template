@@ -1,5 +1,5 @@
 import { hc } from "hono/client";
-import type { AppType } from "../index.js";
+import type { AppType } from "../app.js";
 
 export const createApiClient = (baseUrl = "http://localhost:8000") =>
   hc<AppType>(baseUrl, {
