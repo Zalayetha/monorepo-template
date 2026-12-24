@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { createLogger } from "logger";
+import { requireAuth, sessionMiddleware, type AuthVariables } from "../../middleware/auth.js";
 import { CreateNoteSchema, type Note } from "./schema.js";
 
 const logger = createLogger({ prefix: "API:Notes" });
@@ -18,7 +19,8 @@ const notes: Note[] = [
   },
 ];
 
-export const noteRouter = new Hono()
+export const noteRouter = new Hono<{ Variables: AuthVariables }>()
+  .use("*", sessionMiddleware, requireAuth)
   .get("/", (c) => {
     logger.info("Fetching all notes");
     return c.json(notes);
