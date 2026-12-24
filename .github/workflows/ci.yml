@@ -49,6 +49,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Test (Vitest)
+        run: pnpm test
+
       - name: Build
         run: pnpm build
 

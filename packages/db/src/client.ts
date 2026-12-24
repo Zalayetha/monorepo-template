@@ -2,11 +2,15 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema/index.js";
 
-export function createDb(connectionString = process.env.DATABASE_URL) {
-  const pool = new Pool({ connectionString });
-  return drizzle({ client: pool, schema });
+export function createPool(connectionString = process.env.DATABASE_URL) {
+  return new Pool({ connectionString });
 }
 
-export type Database = ReturnType<typeof createDb>;
+export function createDb(poolInstance = createPool()) {
+  return drizzle({ client: poolInstance, schema });
+}
 
-export const db = createDb();
+export const pool = createPool();
+export const db = createDb(pool);
+
+export type Database = ReturnType<typeof createDb>;

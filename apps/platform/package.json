@@ -16,6 +16,7 @@
     "@repo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-devtools": "0.10.17",
+    "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-devtools": "1.167.5",
     "better-auth": "^1.7.31",
