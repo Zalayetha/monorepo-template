@@ -57,6 +57,25 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: monorepo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/monorepo
+      BETTER_AUTH_SECRET: ci-test-secret-key-at-least-32-characters-long
+      BETTER_AUTH_URL: http://localhost:8000
+      CORS_ORIGIN: http://localhost:3000
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -72,6 +91,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Build workspace packages
+        run: pnpm build
+
+      - name: Push database schema
+        run: pnpm db:push --force
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium

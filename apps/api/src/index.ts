@@ -1,9 +1,28 @@
+import "./env.js";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { auth } from "./lib/auth.js";
 import { noteRouter } from "./modules/notes/router.js";
 
-const app = new Hono().use(cors()).route("/notes", noteRouter);
+const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:3000")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const app = new Hono()
+  .use(
+    "*",
+    cors({
+      origin: (origin) => (allowedOrigins.includes(origin) ? origin : allowedOrigins[0]),
+      allowHeaders: ["Content-Type", "Authorization"],
+      allowMethods: ["POST", "GET", "OPTIONS", "PUT", "PATCH", "DELETE"],
+      credentials: true,
+    }),
+  )
+  .get("/health", (c) => c.json({ status: "ok" }))
+  .on(["POST", "GET"], "/api/auth/*", (c) => auth.handler(c.req.raw))
+  .route("/notes", noteRouter);
 
 export type AppType = typeof app;
 
