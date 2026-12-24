@@ -1,103 +1,120 @@
-# Zalsoft Monorepo Template
+# Monorepo Template
 
-A modern, high-performance TypeScript monorepo template powered by **pnpm workspaces**, featuring a lightweight Hono backend, React 19 frontend with TanStack Router file-based routing, a shared logger package, Oxlint quality tooling, and Playwright end-to-end testing.
+A full-stack TypeScript monorepo template built with **pnpm workspaces** and **Turborepo**, featuring a Hono API, React 19 + TanStack Router dashboard, Drizzle ORM with PostgreSQL 18, Better Auth (email/password), shared shadcn/ui (`@repo/ui`) components, Docker Compose (dev + prod), Oxlint/Oxfmt, and Playwright E2E tests.
 
 ---
 
-## 🏗️ Repository Architecture
+## Repository Structure
 
-```
+```text
 .
 ├── apps/
-│   ├── api/                  # Hono backend API server (Hono + Zod + zValidator)
-│   ├── platform/             # Web frontend (React 19 + Vite + TanStack Router)
-│   └── logger/               # Shared logging workspace package ("logger")
+│   ├── api/                    # Hono API (Better Auth, Drizzle, Zod, port 8000)
+│   ├── platform/               # React 19 + Vite + TanStack Router + Tailwind v4 (port 3000)
+│   └── logger/                 # Shared structured logger package ("logger")
+├── packages/
+│   ├── db/                     # Drizzle ORM schema, migrations, and Postgres client (@repo/db)
+│   └── ui/                     # Shared shadcn/ui (base-nova) component library (@repo/ui)
 ├── docs/
-│   ├── decision/             # Architecture Decision Records (ADRs)
-│   ├── product/              # Product specifications and notes
-│   └── README.md             # Documentation guidelines & status specs
-├── e2e/                      # Playwright E2E integration test suites
-├── packages/                 # Modular shared libraries & packages
-├── .husky/                   # Git pre-commit hooks (lint, typecheck, build)
-├── playwright.config.ts      # Playwright test configuration & webServer launcher
-├── pnpm-workspace.yaml       # Workspace configuration (apps/*, packages/*)
-└── package.json              # Root scripts and workspace devDependencies
+│   ├── decision/               # ADR template & Architecture Decision Records
+│   ├── product/                # Product spec template & Product Decisions
+│   └── README.md               # Documentation guidelines
+├── e2e/                        # Playwright end-to-end tests
+├── .github/workflows/ci.yml    # GitHub Actions CI (lint, format, typecheck, build, E2E)
+├── docker-compose.yml          # Local dev: PostgreSQL 18 only
+├── docker-compose.prod.yml     # Full stack: PostgreSQL 18 + API + Platform (Nginx)
+├── turbo.json                  # Turborepo pipeline configuration
+└── pnpm-workspace.yaml         # Workspace definition (apps/*, packages/*)
 ```
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
-- **Package Manager**: [pnpm Workspaces](https://pnpm.io/workspaces)
-- **Backend (`apps/api`)**: [Hono](https://hono.dev/), [Zod](https://zod.dev/), `@hono/zod-validator`, `@hono/node-server`
-- **Frontend (`apps/platform`)**: [React 19](https://react.dev/), [Vite](https://vitejs.dev/), [TanStack Router](https://tanstack.com/router) (File-based routing), [Tailwind CSS v4](https://tailwindcss.com/)
-- **Shared Utilities (`apps/logger`)**: Modular logging package with levels (`info`, `warn`, `error`, `debug`)
-- **Code Quality & Linter**: [Oxlint](https://oxc.rs/docs/guide/usage/linter.html), `oxfmt`, [Husky](https://typicode.github.io/husky/)
-- **End-to-End Testing**: [Playwright](https://playwright.dev/) with automated dual-server orchestration
+- **Monorepo & Tasks**: [pnpm Workspaces](https://pnpm.io/workspaces), [Turborepo](https://turbo.build/repo)
+- **Backend (`apps/api`)**: [Hono](https://hono.dev/), [Better Auth](https://www.better-auth.com/), [Zod](https://zod.dev/), `@hono/node-server`, `dotenv`
+- **Frontend (`apps/platform`)**: [React 19](https://react.dev/), [Vite](https://vitejs.dev/), [TanStack Router](https://tanstack.com/router), [Tailwind CSS v4](https://tailwindcss.com/)
+- **Database (`packages/db`)**: [Drizzle ORM](https://orm.drizzle.team/), PostgreSQL 18 (`pg`)
+- **UI Library (`packages/ui`)**: [shadcn/ui](https://ui.shadcn.com/) (`base-nova` / Base UI + Lucide icons)
+- **Quality & Testing**: [Oxlint](https://oxc.rs/), [Oxfmt](https://oxc.rs/), [Husky](https://typicode.github.io/husky/), [Playwright](https://playwright.dev/)
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js**: `>= 20.0.0`
-- **pnpm**: `>= 9.0.0`
+- **Node.js** `>= 22`
+- **pnpm** `12.x` (`corepack enable`)
+- **Docker** (for PostgreSQL or full containerized stack)
 
-### Installation
+### Option 1: Local Development (DB in Docker, apps on host)
 
-Clone the repository and install dependencies:
+1. Install dependencies and copy environment variables:
+
+   ```bash
+   pnpm install
+   cp .env.example .env
+   ```
+
+2. Start PostgreSQL 18 in Docker and push the schema:
+
+   ```bash
+   pnpm docker:db
+   pnpm db:push
+   ```
+
+3. Start the API (`:8000`) and Platform (`:3000`):
+
+   ```bash
+   pnpm dev
+   ```
+
+### Option 2: Full Stack in Docker (Production)
+
+Runs PostgreSQL 18, `apps/api`, and `apps/platform` (served via Nginx):
 
 ```bash
-pnpm install
+pnpm docker:prod
+# Stop containers:
+pnpm docker:prod:down
 ```
 
 ---
 
-## 💻 Development Commands
+## Scripts
 
-| Command             | Description                                                                      |
-| :------------------ | :------------------------------------------------------------------------------- |
-| `pnpm dev`          | Starts both `api` (port 8000) and `platform` (port 3000) dev servers in parallel |
-| `pnpm api:dev`      | Runs `apps/api` development server                                               |
-| `pnpm platform:dev` | Runs `apps/platform` Vite development server                                     |
-| `pnpm build`        | Builds all packages and applications across the workspace                        |
-| `pnpm typecheck`    | Runs TypeScript type checking (`tsc --noEmit`) across all workspace projects     |
-| `pnpm lint`         | Runs `oxlint` linter across the codebase                                         |
-| `pnpm format`       | Runs `oxfmt` formatter across the codebase                                       |
-| `pnpm test:e2e`     | Runs Playwright E2E test suite with automated server booting                     |
-| `pnpm test:e2e:ui`  | Opens Playwright Interactive UI mode for debugging E2E tests                     |
-
----
-
-## 🧪 Testing & Pre-commit Hooks
-
-### E2E Testing with Playwright
-
-Playwright automatically boots both `apps/api` and `apps/platform` before running tests.
-
-```bash
-pnpm test:e2e
-```
-
-### Git Hooks (Husky)
-
-Husky automatically enforces code quality checks on `git commit`:
-
-1. `pnpm lint` (Oxlint)
-2. `pnpm typecheck` (TypeScript)
-3. `pnpm build` (Workspace compilation)
+| Command                 | Description                                                     |
+| :---------------------- | :-------------------------------------------------------------- |
+| `pnpm dev`              | Build workspace packages and start `api` + `platform` via Turbo |
+| `pnpm api:dev`          | Run `apps/api` dev server (`:8000`)                             |
+| `pnpm platform:dev`     | Run `apps/platform` Vite dev server (`:3000`)                   |
+| `pnpm build`            | Build all apps and packages via Turborepo                       |
+| `pnpm typecheck`        | Typecheck all workspace packages via Turborepo                  |
+| `pnpm lint`             | Run Oxlint across the repository                                |
+| `pnpm format`           | Format all files with Oxfmt                                     |
+| `pnpm format:check`     | Verify formatting with Oxfmt                                    |
+| `pnpm db:generate`      | Generate Drizzle SQL migrations from `packages/db/src/schema`   |
+| `pnpm db:migrate`       | Apply Drizzle migrations                                        |
+| `pnpm db:push`          | Push schema directly to Postgres (local dev / CI)               |
+| `pnpm db:studio`        | Open Drizzle Studio                                             |
+| `pnpm ui:add <comp>`    | Add a shadcn/ui component into `packages/ui`                    |
+| `pnpm docker:db`        | Start PostgreSQL 18 (`docker-compose.yml`)                      |
+| `pnpm docker:db:down`   | Stop PostgreSQL 18                                              |
+| `pnpm docker:prod`      | Build and start full stack (`docker-compose.prod.yml`)          |
+| `pnpm docker:prod:down` | Stop full stack containers                                      |
+| `pnpm test:e2e`         | Run Playwright E2E tests                                        |
+| `pnpm test:e2e:ui`      | Open Playwright interactive UI                                  |
 
 ---
 
-## 📚 Documentation & ADRs
+## Quality Gates & CI
 
-All architectural and product decisions are tracked inside `docs/`:
-
-- **Decision Records (`docs/decision/xxxx-meaningfulname.md`)**: Maintain 3 statuses:
-  - `accepted`: Active architectural standard.
-  - `superseeded`: Superseded by a newer decision.
-  - `deprecated`: Phased out and no longer recommended.
-- **Product Docs (`docs/product/xxx-meaningfulname.md`)**: Divided into **Product Decision** and **Notes**.
+- **Husky pre-commit** runs `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, and `pnpm build` before each commit.
+- **GitHub Actions** ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs all static checks plus Playwright E2E tests against a PostgreSQL 18 service container.
 
 ---
+
+## Documentation
+
+See [`docs/README.md`](./docs/README.md) for how to write ADRs (`docs/decision/`) and product specs (`docs/product/`) using the included templates.
